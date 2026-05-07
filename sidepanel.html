@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AppleEmail Side Panel</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel-card import-card">
+      <div class="section-head">
+        <div>
+          <h1>AppleEmail 导入面板</h1>
+          <p class="section-copy">拖拽 txt 到下面区域，或点击选择文件后导入。</p>
+        </div>
+        <div id="sync-status" class="sync-status">未加载</div>
+      </div>
+
+      <label id="drop-zone" class="drop-zone" for="file-input">
+        <input id="file-input" type="file" accept=".txt,text/plain" hidden>
+        <span class="drop-zone-title">拖拽 txt 文件到这里</span>
+        <span class="drop-zone-subtitle">或点击 [选择文件] 导入</span>
+      </label>
+
+      <div class="import-actions">
+        <button id="select-file-btn" class="btn btn-secondary" type="button">选择文件</button>
+        <button id="import-btn" class="btn btn-primary" type="button" disabled>导入邮箱</button>
+      </div>
+
+      <div id="pending-summary" class="pending-summary">暂未选择文件。</div>
+      <div id="import-errors" class="error-list" hidden></div>
+    </section>
+
+    <section class="panel-card status-card">
+      <div class="status-grid">
+        <div>
+          <span class="status-label">已导入</span>
+          <strong id="count-active">0</strong>
+        </div>
+        <div>
+          <span class="status-label">垃圾箱</span>
+          <strong id="count-trash">0</strong>
+        </div>
+        <div>
+          <span class="status-label">当前邮箱</span>
+          <strong id="current-email">未选择</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-card">
+      <div class="section-head compact">
+        <div>
+          <h2>邮箱列表</h2>
+          <p class="section-copy">复制邮箱后会自动高亮为当前使用，并轮询验证码。</p>
+        </div>
+      </div>
+      <div id="account-list" class="account-list"></div>
+    </section>
+
+    <section class="panel-card trash-card">
+      <details id="trash-details">
+        <summary>
+          <span>垃圾箱</span>
+          <span id="trash-summary" class="trash-summary">0 个邮箱</span>
+        </summary>
+        <div class="trash-actions">
+          <button id="clear-trash-btn" class="btn btn-danger" type="button">清空垃圾箱</button>
+        </div>
+        <div id="trash-list" class="account-list trash-list"></div>
+      </details>
+    </section>
+  </main>
+
+  <template id="account-card-template">
+    <article class="account-card">
+      <div class="account-head">
+        <div class="account-title-wrap">
+          <div class="account-email"></div>
+          <div class="account-note"></div>
+        </div>
+        <span class="account-badge"></span>
+      </div>
+      <div class="account-meta"></div>
+      <div class="code-box">
+        <span class="code-label">验证码</span>
+        <strong class="code-value">等待验证码</strong>
+      </div>
+      <div class="account-error" hidden></div>
+      <div class="account-actions"></div>
+    </article>
+  </template>
+
+  <script src="modules/parser.js"></script>
+  <script src="modules/storage.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

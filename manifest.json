@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "AppleEmail Side Panel",
+  "version": "1.0.0",
+  "description": "批量导入 AppleEmail 邮箱并在侧边栏轮询验证码。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.appleemail.top/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "AppleEmail Side Panel"
+  }
+}
